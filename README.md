@@ -22,12 +22,12 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\copiar-com-progresso.
 - Origem aceita arquivo individual ou pasta inteira.
 - Origem e destino podem ser selecionados por diálogo ou informados colando o caminho completo.
 - Pastas de destino são criadas automaticamente quando necessário.
-- A cópia preserva a data de modificação dos arquivos.
-- O progresso total é calculado usando o tamanho em bytes, e não apenas a quantidade de arquivos.
-- A velocidade e o tempo restante são calculados com base no volume copiado e no tempo decorrido.
+- O PowerShell inicia `rclone copy` como processo separado.
+- O rclone controla a cópia, transferências paralelas, verificações, estatísticas e logs.
+- A interface acompanha as linhas de estatística emitidas pelo rclone.
 - O botão único usa estados `Ready`, `Copying`, `Paused`, `Completed`, `Cancelled` e `Error`.
-- A pausa é verificada entre os arquivos; um arquivo grande em execução termina antes de pausar.
-- Erros são acumulados e gravados em `%TEMP%\copia-erros.log`.
+- Pausar suspende o processo do rclone e Continuar o retoma.
+- Cancelar encerra o processo do rclone depois de confirmação.
 - O script evita caracteres acentuados no código para permanecer compatível com o Windows PowerShell 5.1 e evitar problemas de codificação.
 
 ## Segurança e comportamento
@@ -38,7 +38,7 @@ O botão Cancelar pede confirmação. Arquivos já concluídos permanecem no des
 
 ## Sobre rclone e o Windows Explorer
 
-Esta versão não executa rclone. A cópia é feita pelo próprio PowerShell usando `System.IO.File.Copy`, com uma interface para seleção, pausa, cancelamento e acompanhamento do progresso.
+Esta versão executa rclone de verdade. O PowerShell funciona como uma interface gráfica e inicia `rclone copy` em segundo plano, com progresso, logs do processo e controle de pausa, retomada e cancelamento.
 
 O Windows Explorer é adequado para cópias simples e ocasionais. Porém, ele oferece menos controle técnico sobre retomada, automação, logs e validação detalhada.
 
@@ -48,7 +48,7 @@ O rclone pode ser melhor quando a necessidade é uma cópia ou sincronização r
 rclone copy "Z:\Jogos\Steam2\steamapps\common\Crimson Desert" "Z:\Jogos\Steam\steamapps\common\Crimson Desert" --progress --stats-one-line
 ```
 
-Para usar rclone de verdade, ele precisa estar instalado e disponível no `PATH`. Uma futura versão pode chamar rclone pelo PowerShell, mas isso mudaria o requisito do programa e a forma de calcular pausa e progresso. Portanto, este repositório não afirma usar rclone enquanto o código continuar baseado em `System.IO.File.Copy`.
+Para usar o programa, o rclone precisa estar instalado e disponível no `PATH`. Se ele não for encontrado, a interface informa o problema antes de iniciar a cópia.
 
 ## Requisitos
 
