@@ -36,6 +36,20 @@ O programa copia e substitui arquivos existentes no destino, mas não apaga arqu
 
 O botão Cancelar pede confirmação. Arquivos já concluídos permanecem no destino; a operação não é revertida automaticamente.
 
+## Sobre rclone e o Windows Explorer
+
+Esta versão não executa rclone. A cópia é feita pelo próprio PowerShell usando `System.IO.File.Copy`, com uma interface para seleção, pausa, cancelamento e acompanhamento do progresso.
+
+O Windows Explorer é adequado para cópias simples e ocasionais. Porém, ele oferece menos controle técnico sobre retomada, automação, logs e validação detalhada.
+
+O rclone pode ser melhor quando a necessidade é uma cópia ou sincronização robusta e automatizada, especialmente entre discos, servidores, redes e serviços de nuvem. Entre os recursos relevantes estão cópia incremental, retomada, filtros, verificações, logs e comandos como:
+
+```powershell
+rclone copy "Z:\Jogos\Steam2\steamapps\common\Crimson Desert" "Z:\Jogos\Steam\steamapps\common\Crimson Desert" --progress --stats-one-line
+```
+
+Para usar rclone de verdade, ele precisa estar instalado e disponível no `PATH`. Uma futura versão pode chamar rclone pelo PowerShell, mas isso mudaria o requisito do programa e a forma de calcular pausa e progresso. Portanto, este repositório não afirma usar rclone enquanto o código continuar baseado em `System.IO.File.Copy`.
+
 ## Requisitos
 
 - Windows 10 ou Windows 11.
